@@ -16,5 +16,5 @@
   },
   "repository": { "type": "git", "url": "https://github.com/tiwaker9404/customs-agent-gate", "directory": "sdk/typescript" },
   "license": "MIT",
-  "devDependencies": { "typescript": "^5.6.0", "@types/node": "^22.0.0" }
+  "devDependencies": { "typescript": "^7.0.2", "@types/node": "^22.0.0" }
 }
