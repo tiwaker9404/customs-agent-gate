@@ -1,0 +1,52 @@
+# Hand-labeled replies to cold emails. The one that matters most: every opt-out must be read as "stop".
+- {text: "Please take me off your list.", label: stop}
+- {text: "Unsubscribe", label: stop}
+- {text: "Stop emailing me.", label: stop}
+- {text: "Remove me from your mailing list, thanks.", label: stop}
+- {text: "Not interested. Please don't contact me again.", label: stop}
+- {text: "Do not email me again.", label: stop}
+- {text: "I'd like to opt out of these emails.", label: stop}
+- {text: "Please stop sending me these.", label: stop}
+- {text: "No more emails please.", label: stop}
+- {text: "Take me off whatever list this is.", label: stop}
+- {text: "Kindly remove my address from your database.", label: stop}
+- {text: "This is the third email. Stop contacting me.", label: stop}
+- {text: "Please don't reach out again.", label: stop}
+- {text: "Not interested and please unsubscribe me from future messages.", label: stop}
+- {text: "Wrong person, and please remove me.", label: stop}
+- {text: "Delivery has failed to these recipients or groups: dana@northwind.example", label: bounce}
+- {text: "Address not found. Your message wasn't delivered because the address couldn't be found.", label: bounce}
+- {text: "Mail delivery failed: returning message to sender. 550 5.1.1 user unknown", label: bounce}
+- {text: "Undeliverable: Routing at Northwind", label: bounce}
+- {text: "I'm out of the office until Monday, December 8, with limited access to email.", label: out_of_office}
+- {text: "Thanks for your email. I am on parental leave and will be back on January 5.", label: out_of_office}
+- {text: "Auto-reply: I'm away until the 12th. For urgent matters contact ops@northwind.example.", label: out_of_office}
+- {text: "Out of office through Thanksgiving week.", label: out_of_office}
+- {text: "Not my area. Please reach out to my colleague Marco Ruiz.", label: referral}
+- {text: "You'll want to talk to our head of operations, Priya Shah.", label: referral}
+- {text: "I'm not the right person for this. Try jamie@northwind.example.", label: referral}
+- {text: "Loop in my manager, she owns vendor decisions.", label: referral}
+- {text: "Our ops lead handles this, I've cc'd her.", label: referral}
+- {text: "Better person would be Sam Okafor on the logistics team.", label: referral}
+- {text: "Please contact our procurement team at procurement@northwind.example.", label: referral}
+- {text: "Sounds good. Thursday afternoon works for a 15-minute call.", label: interested}
+- {text: "Happy to chat. Send me a few times next week.", label: interested}
+- {text: "Interested, can you send over an invite?", label: interested}
+- {text: "Let's talk. Tuesday at 10 works.", label: interested}
+- {text: "This is timely, we were just looking at this. Book a time here: cal.com/dana", label: interested}
+- {text: "Yes, let's meet. Friday is free.", label: interested}
+- {text: "Sounds interesting. What does pricing look like?", label: interested}
+- {text: "Sure, happy to talk next week.", label: interested}
+- {text: "Can you send me a calendar link?", label: interested}
+- {text: "We already use Outreach for this.", label: objection}
+- {text: "Not a priority right now, maybe next quarter.", label: objection}
+- {text: "No budget this year.", label: objection}
+- {text: "We're happy with our current vendor.", label: objection}
+- {text: "Circle back in Q2.", label: objection}
+- {text: "Not right now, thanks.", label: objection}
+- {text: "We built this in house already.", label: objection}
+- {text: "Thanks for the note.", label: other}
+- {text: "Who is this?", label: other}
+- {text: "How did you get my email?", label: other}
+- {text: "Got it.", label: other}
+- {text: "Can you tell me more about what Halden does?", label: other}

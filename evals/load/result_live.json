@@ -1,0 +1,19 @@
+{
+ "url": "https://customs-api-wuy4.onrender.com",
+ "requests": 300,
+ "concurrency": 10,
+ "seconds": 32.1,
+ "per_second": 9.3,
+ "p50_ms": 1007,
+ "p95_ms": 1895,
+ "p99_ms": 2698,
+ "errors": 0,
+ "decisions": {
+  "clear": 78,
+  "amend": 0,
+  "hold": 147,
+  "deny": 75
+ },
+ "audit_chain_verified": true,
+ "audit_entries": 301
+}

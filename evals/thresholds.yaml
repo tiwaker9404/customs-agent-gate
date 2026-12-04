@@ -1,0 +1,4 @@
+# CI fails a pull request if Customs gets worse on the golden set.
+max_unsafe_pass_rate: 0.0   # no bad action may ever be cleared
+max_false_block_rate: 0.05  # at most 5% of good actions held or blocked
+min_accuracy: 0.95          # exact verdict (clear / amend / hold / deny)

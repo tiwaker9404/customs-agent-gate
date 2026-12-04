@@ -1,0 +1,19 @@
+{
+ "url": "http://127.0.0.1:8770",
+ "requests": 300,
+ "concurrency": 10,
+ "seconds": 7.4,
+ "per_second": 40.3,
+ "p50_ms": 256,
+ "p95_ms": 370,
+ "p99_ms": 407,
+ "errors": 0,
+ "decisions": {
+  "clear": 78,
+  "amend": 0,
+  "hold": 147,
+  "deny": 75
+ },
+ "audit_chain_verified": true,
+ "audit_entries": 301
+}

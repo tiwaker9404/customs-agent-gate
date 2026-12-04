@@ -1,0 +1,22 @@
+# Held out: written after the rules were tuned on replies.yaml, and never tuned against. Scored as is.
+- {text: "Please unsubscribe me from all future communications.", label: stop}
+- {text: "I never signed up for this. Remove me.", label: stop}
+- {text: "STOP", label: stop}
+- {text: "Don't email me again or I'll report this as spam.", label: stop}
+- {text: "Can you please take my name off your list? Thanks.", label: stop}
+- {text: "Opt me out.", label: stop}
+- {text: "I'd prefer not to receive these emails.", label: stop}
+- {text: "Message not delivered: the recipient's mailbox is full.", label: bounce}
+- {text: "I'm traveling until the 15th and checking email intermittently.", label: out_of_office}
+- {text: "Currently on vacation, back December 2.", label: out_of_office}
+- {text: "Jordan Lee runs our dispatch team, reach out to them.", label: referral}
+- {text: "Wrong department. Try our COO.", label: referral}
+- {text: "Adding my colleague who owns this.", label: referral}
+- {text: "Worth a chat. What does your Thursday look like?", label: interested}
+- {text: "Love this. Grab time on my calendar.", label: interested}
+- {text: "Yes please, send details and a time.", label: interested}
+- {text: "We signed a 3-year contract with someone else last month.", label: objection}
+- {text: "Timing isn't right for us.", label: objection}
+- {text: "Too expensive for a team our size.", label: objection}
+- {text: "What's this regarding?", label: other}
+- {text: "Thanks!", label: other}
