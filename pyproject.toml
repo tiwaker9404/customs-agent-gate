@@ -5,7 +5,7 @@ description = "A checkpoint every AI agent action must clear before it reaches t
 requires-python = ">=3.11"
 dependencies = [
   "pydantic>=2.6",
-  "pyyaml>=6.0",
+  "pyyaml>=6.0.4",
   "rapidfuzz>=3.6",
   "fastapi>=0.110",
   "uvicorn>=0.29",
