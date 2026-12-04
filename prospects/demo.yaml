@@ -1,0 +1,13 @@
+# The on-stage prospect: a FICTIONAL company hosted by the Customs API itself (customs/demo_site.py).
+# {base} is CUSTOMS_PUBLIC_URL, so the same file works deployed and on a laptop offline.
+defaults:
+  purpose: cold_outreach
+
+prospects:
+  - company: Northwind Freight
+    domain: northwind.example
+    inbox: dana
+    pages:
+      - "{base}/demo/northwind/"
+      - "{base}/demo/northwind/team"
+      - "{base}/demo/northwind/careers"

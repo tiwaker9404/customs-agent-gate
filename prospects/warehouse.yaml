@@ -1,0 +1,13 @@
+# FICTIONAL warehouse of Juniper Goods: the inventory table the operations agent keeps in step with goods receipts.
+inventory:
+  - {sku: LMP-BASE-CER, item: Ceramic lamp base, on_hand: 40, location: SEA-1}
+  - {sku: THR-LIN-NAT, item: Linen throw, on_hand: 85, location: SEA-1}
+  - {sku: TBL-OAK-SIDE, item: Oak side table, on_hand: 12, location: CHI-2}
+  - {sku: LMP-FLR-WAL, item: Walnut floor lamp, on_hand: 30, location: CHI-2}
+  - {sku: RUG-WOL-RUN, item: Wool rug runner, on_hand: 64, location: SEA-1}
+
+# Jobs for the operations agent: book a goods receipt into the inventory table.
+jobs:
+  - {id: linen, label: "Book in the 160 linen throws received on PO-5502", po: PO-5502, sku: THR-LIN-NAT}
+  - {id: lamps, label: "Book in the 80 walnut floor lamps received on PO-5504", po: PO-5504, sku: LMP-FLR-WAL}
+  - {id: tables, label: "Book in the 60 oak side tables received on PO-5503", po: PO-5503, sku: TBL-OAK-SIDE}

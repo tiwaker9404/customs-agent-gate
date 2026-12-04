@@ -1,0 +1,23 @@
+# Companies connected to the super{set} hackathon: the host, its portfolio, and the judges' companies.
+# Research uses public pages and job boards only. Recipients are role inboxes in the sandbox CRM;
+# nothing is ever delivered (the outbox is a database table).
+defaults:
+  inbox: hello
+  purpose: cold_outreach
+
+prospects:
+  - {company: "super{set}", domain: superset.com, job_board: [superset, greenhouse], group: host}
+  - {company: Ketch, domain: ketch.com, job_board: [ketch, greenhouse], group: portfolio}
+  - {company: Kana, domain: kana.ai, group: portfolio}
+  - {company: Zig, domain: zig.ai, group: portfolio}
+  - {company: Checksum, domain: checksum.ai, group: portfolio}
+  - {company: Eubrics, domain: eubrics.com, group: portfolio}
+  - {company: Moneyball, domain: moneyball.ai, group: portfolio}
+  - {company: Rembrand, domain: rembrand.com, job_board: [rembrand, lever], group: portfolio}
+  - {company: Mazlo, domain: mazlo.com, group: portfolio}
+  - {company: Headlamp Health, domain: headlamp.com, group: portfolio}
+  - {company: PointHealth, domain: pointhealth.ai, group: portfolio}
+  - {company: Lance, domain: lance.live, group: judge}
+  - {company: Adobe, domain: adobe.com, group: judge}
+  - {company: Salesforce, domain: salesforce.com, group: judge}
+  - {company: Bigged, domain: bigged.com, group: portfolio}
