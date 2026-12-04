@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customs: scan to try it</title>
+  <link rel="stylesheet" href="/static/fonts.css">
+  <style>
+    :root { --paper: #efece6; --sheet: #f8f6f1; --ink: #141414; --ink-2: #4a4845; --red: #b3261e; color-scheme: light; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.5 "Space Grotesk", system-ui, sans-serif; }
+    .qr { min-height: 100vh; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6vw; padding: 0 8vw; border: 2px solid var(--ink); box-sizing: border-box; }
+    h1 { font: 700 clamp(3.5rem, 9vw, 8rem)/.9 "Space Grotesk", sans-serif; letter-spacing: -.03em; margin: 0 0 .25em; }
+    .say { font: 500 clamp(1.4rem, 2.8vw, 2.6rem)/1.15 "Space Grotesk", sans-serif; margin: 0 0 1em; max-width: 20em; }
+    .ways { font-size: clamp(1rem, 1.6vw, 1.5rem); color: var(--ink-2); margin: 0; line-height: 1.6; }
+    .ways b { color: var(--ink); font-weight: 700; }
+    .url { margin-top: 1.4em; font: 500 clamp(1rem, 1.7vw, 1.6rem) "IBM Plex Mono", monospace; }
+    .code { background: #fff; padding: 18px; border: 2px solid var(--ink); }
+    img { display: block; width: min(36vw, 64vh); image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <main class="qr">
+    <div>
+      <h1>Customs</h1>
+      <p class="say">Every agent action clears customs first.</p>
+      <p class="ways"><b>Try it yourself</b>: watch real rulings land on the inspection desk, then send one yourself.<br>
+        <b>See it after eight weeks</b>: a fictional company's yard.<br>
+        <b>Judging?</b> Your name is on the list, with a workspace made for you.</p>
+      <p class="url">customs-api-wuy4.onrender.com</p>
+    </div>
+    <div class="code"><img src="/static/qr-start.png" alt="QR code for customs-api-wuy4.onrender.com"></div>
+  </main>
+</body>
+</html>

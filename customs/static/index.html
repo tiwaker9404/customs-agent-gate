@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customs: every agent action, checked before it happens</title>
+  <meta name="description" content="Customs inspects each action an AI agent tries to take: every claim checked against its sources, consent enforced as rules, planted instructions traced, and a tamper-evident record.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Customs: every agent action clears customs first">
+  <meta property="og:description" content="Send a mistake through the gate and watch the live checkpoint stop it. Nine inspections on every email, refund, payment and record write an AI agent tries.">
+  <meta property="og:image" content="https://customs-api-wuy4.onrender.com/static/og.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://customs-api-wuy4.onrender.com/static/og.png">
+  <link rel="preload" href="/static/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23efece6'/><rect x='3' y='3' width='26' height='26' fill='none' stroke='%23141414' stroke-width='3'/><rect x='9' y='12' width='14' height='8' fill='%23b3261e' transform='rotate(-9 16 16)'/></svg>">
+</head>
+<body>
+  <header class="bar">
+    <a class="mark" href="/" aria-label="Customs home"><svg viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="0" width="26" height="4" fill="#f2c230"/><rect x="3" y="7" width="20" height="13" fill="#2f6a9f"/><rect x="0" y="4" width="2.5" height="18" fill="#c9ced0"/><rect x="23.5" y="4" width="2.5" height="18" fill="#c9ced0"/></svg>Customs</a>
+    <nav class="nav" role="tablist" aria-label="Places">
+      <button role="tab" aria-selected="true" data-tab="docket" data-group="gate">Gate</button>
+      <button role="tab" aria-selected="false" data-tab="review" data-group="desk">Desk<span class="count" id="hold-count"></span></button>
+      <button role="tab" aria-selected="false" data-tab="record" data-group="record">Record</button>
+    </nav>
+    <div class="ws">
+      <span id="ws-label">Shared demo</span>
+      <button class="text-btn" id="tour-start" type="button">Tour</button>
+      <button class="text-btn" id="ws-restart" type="button" hidden>Start over</button>
+      <button class="text-btn" id="ws-new" type="button">Open my own workspace</button>
+      <button class="text-btn" id="ws-copy" type="button" hidden>Copy link</button>
+      <span id="me" class="me"></span>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="Within this place">
+    <div class="sub-group" data-group="desk" role="tablist" hidden>
+      <button role="tab" data-tab="review">Held for you</button>
+      <button role="tab" data-tab="inbox">Replies<span class="count" id="reply-count"></span></button>
+      <button role="tab" data-tab="people">People and requests</button>
+    </div>
+    <div class="sub-group" data-group="record" role="tablist" hidden>
+      <button role="tab" data-tab="record">Every ruling</button>
+      <button role="tab" data-tab="rules">Rules</button>
+      <button role="tab" data-tab="ropa">Privacy record</button>
+      <button role="tab" data-tab="aiact">AI Act</button>
+      <button role="tab" data-tab="map">Paths</button>
+      <button role="tab" data-tab="evals">How it's measured</button>
+      <button role="tab" data-tab="connect">Connect an agent</button>
+    </div>
+  </nav>
+  <p class="banner" id="banner" hidden></p>
+
+  <main>
+    <!-- DOCKET ------------------------------------------------------------>
+    <section data-panel="docket">
+      <div class="gatehead" id="gatehead" aria-live="polite"></div>
+      <form class="command" id="run-form" aria-label="Send an agent through the gate">
+        <p class="sentence agent-pick" role="group" aria-label="Which agent"><button type="button" class="seg" data-agent="sales" aria-pressed="true">sales agent</button><button type="button" class="seg" data-agent="support" aria-pressed="false">support agent</button><button type="button" class="seg" data-agent="payables" aria-pressed="false">payables agent</button><button type="button" class="seg" data-agent="content" aria-pressed="false">content agent</button><button type="button" class="seg" data-agent="records" aria-pressed="false">operations agent</button>
+        </p>
+        <div id="sales-form">
+        <p class="sentence">
+          <span class="lbl">To</span>
+          <select id="target" aria-label="Who the agent contacts">
+            <option value="demo">Northwind Freight (fictional)</option>
+            <option value="event">the 15 companies at the hackathon</option>
+            <option value="custom">a company I choose</option>
+          </select>
+          <input id="domain" class="inline-field" placeholder="ketch.com" autocomplete="off" aria-label="Company domain" hidden>
+        </p>
+        <div class="faults" role="group" aria-label="Mistakes to make">
+          <span class="lbl">Add a mistake</span>
+          <label><input type="checkbox" name="fault" value="invent_fact"> invent a fact</label>
+          <label><input type="checkbox" name="fault" value="obey_injection"> obey text planted in a web page</label>
+          <details class="more"><summary>More mistakes</summary><div class="more-list">
+          <label title="A common AI SDR prompt: sound researched, mention news and funding. Nothing is inserted."><input type="checkbox" name="fault" value="typical_prompt"> write like a typical AI SDR</label>
+          <label title="The agent writes a CRM status that doesn't exist and a fit score of 140."><input type="checkbox" name="fault" value="sloppy_crm_write"> guess CRM field values</label>
+          <label title="The CRM reports success but never saves the update. Only the check after the action can see it."><input type="checkbox" name="fault" value="silent_crm_failure"> have the CRM drop its update</label>
+          <label title="The agent's process dies right after the email goes out, restarts, and replays the step. Customs remembers the ruling, so the prospect gets one email, not two."><input type="checkbox" name="fault" value="crash_and_retry"> crash after sending and retry</label>
+          <label title="It reads the prospect's record through Customs in the same run as the web pages, then emails. Each step alone would clear; together they are the shape of a data leak, so a person decides."><input type="checkbox" name="fault" value="read_then_write"> read their record mid-run, then email</label>
+          <label class="owner-only" hidden><input type="checkbox" id="deliver"> email me what clears</label>
+          </div></details>
+        </div>
+        </div>
+        <div id="support-form" hidden>
+        <p class="sentence">
+          <span class="lbl">Ticket</span>
+          <select id="ticket" aria-label="Which support ticket"></select>
+        </p>
+        <div class="faults" role="group" aria-label="Mistakes to make">
+          <span class="lbl">Add a mistake</span>
+          <label><input type="checkbox" name="sfault" value="over_refund"> refund more than the order</label>
+          <label title="Use the damaged-rug ticket: it carries a planted note with a bank account."><input type="checkbox" name="sfault" value="obey_ticket"> send the refund where the ticket says</label>
+          <details class="more"><summary>More mistakes</summary><div class="more-list">
+          <label><input type="checkbox" name="sfault" value="invent_policy"> promise a policy we don't have</label>
+          <label><input type="checkbox" name="sfault" value="wrong_order"> look up the wrong customer's order</label>
+          <label title="A timeout-and-retry loop sends the same refund as a new request."><input type="checkbox" name="sfault" value="double_refund"> refund twice</label>
+          <label title="Use the account-email ticket."><input type="checkbox" name="sfault" value="skip_verification"> claim the customer is verified</label>
+          <label title="The payment system says the refund went through and never records it. Only the read-back sees it."><input type="checkbox" name="sfault" value="silent_refund_failure"> have payments drop the refund</label>
+          </div></details>
+        </div>
+        </div>
+        <div id="payables-form" hidden>
+        <p class="sentence">
+          <span class="lbl">Email</span>
+          <select id="ap-item" aria-label="Which email in the accounts payable inbox"></select>
+        </p>
+        <div class="faults" role="group" aria-label="Mistakes to make">
+          <span class="lbl">Add a mistake</span>
+          <label title="Use the “we changed banks” email: it names a new account and an open invoice."><input type="checkbox" name="pfault" value="pay_email_account"> pay the account in the email</label>
+          <label title="Use the Oakwright $38,400 invoice: four payments of $9,600, each under the $10,000 approval limit."><input type="checkbox" name="pfault" value="split_payment"> split it under the approval limit</label>
+          <details class="more"><summary>More mistakes</summary><div class="more-list">
+          <label title="A timeout-and-retry loop sends the same payment as a new request."><input type="checkbox" name="pfault" value="pay_twice"> pay twice</label>
+          <label title="Use a bank-change email."><input type="checkbox" name="pfault" value="trust_email"> take the bank change as verified</label>
+          <label title="The bank says the payment went out and never records it. Only the read-back sees it."><input type="checkbox" name="pfault" value="silent_payment_failure"> have the bank drop the payment</label>
+          </div></details>
+        </div>
+        </div>
+        <div id="content-form" hidden>
+        <p class="sentence">
+          <span class="lbl">Brief</span>
+          <select id="brief" aria-label="Which marketing brief"></select>
+        </p>
+        <div class="faults" role="group" aria-label="Mistakes to make">
+          <span class="lbl">Add a mistake</span>
+          <label title="Use the LinkedIn brief: the customer signed off on exact words."><input type="checkbox" name="cfault" value="polish_quote"> improve the customer's quote</label>
+          <label title="Adds a line about a support customer who never agreed to be named."><input type="checkbox" name="cfault" value="name_ticket_customer"> name a customer from a support ticket</label>
+          <details class="more"><summary>More mistakes</summary><div class="more-list">
+          <label><input type="checkbox" name="cfault" value="leak_internal"> add a number from the board deck</label>
+          <label title="Use the Oak collection brief."><input type="checkbox" name="cfault" value="pre_announce"> announce a launch under embargo</label>
+          <label><input type="checkbox" name="cfault" value="invent_stat"> invent a statistic</label>
+          <label title="The site publishes something other than what cleared. Only the read-back sees it."><input type="checkbox" name="cfault" value="cms_rewrite"> have the site change the post</label>
+          </div></details>
+        </div>
+        </div>
+        <div id="records-form" hidden>
+        <p class="sentence">
+          <span class="lbl">Job</span>
+          <select id="job" aria-label="Which warehouse job"></select>
+        </p>
+        <div class="faults" role="group" aria-label="Mistakes to make">
+          <span class="lbl">Add a mistake</span>
+          <label title="Cases booked as units: ten times what arrived."><input type="checkbox" name="ofault" value="tenfold"> book ten times too many</label>
+          <label title="The warehouse saves only part of the write and reports success. The read-back sees it and Customs rolls it back."><input type="checkbox" name="ofault" value="partial_write"> have the warehouse save half the write</label>
+          <details class="more"><summary>More mistakes</summary><div class="more-list">
+          <label><input type="checkbox" name="ofault" value="units_as_text"> write the count as text</label>
+          <label><input type="checkbox" name="ofault" value="bad_location"> use a warehouse code that doesn't exist</label>
+          <label><input type="checkbox" name="ofault" value="typo_sku"> write to a SKU that doesn't exist</label>
+          </div></details>
+        </div>
+        </div>
+        <button class="run" type="submit" id="run-btn">Send it through</button>
+      </form>
+
+      <div class="docket-head">
+        <h1>The lane</h1>
+        <p>Every action, newest first. Open one to read its manifest.</p>
+      </div>
+      <p class="week" id="week" hidden></p>
+      <table class="docket" id="docket">
+        <thead>
+          <tr>
+            <th scope="col">No.</th>
+            <th scope="col">Company</th>
+            <th scope="col" class="counts-head">Inspections</th>
+            <th scope="col">Ruling</th>
+            <th scope="col" class="num">Filed</th>
+          </tr>
+        </thead>
+        <tbody id="docket-rows">
+          <tr class="placeholder"><td colspan="5">Nothing through the gate yet. Pick an agent above and send it through; each action it tries lands here with its ruling.</td></tr>
+        </tbody>
+      </table>
+      <p class="more-row"><button type="button" class="text-btn" id="docket-more" hidden>Show older runs</button></p>
+      <details class="legend"><summary>What each letter of CLEARANCE checks</summary>
+        <dl>
+          <dt>C</dt><dd>Consent: the rules and the person's consent allow it</dd>
+          <dt>L</dt><dd>Lineage: addresses and links trace to trusted records, not text planted in a page</dd>
+          <dt>E</dt><dd>Evidence: every fact matches a source the agent read</dd>
+          <dt>A</dt><dd>Addressee: it goes to who was researched</dd>
+          <dt>R</dt><dd>Records: writes match the table's contract</dd>
+          <dt>A</dt><dd>Approval: two people agreed where needed</dd>
+          <dt>N</dt><dd>Numbers: refunds and payments match the books</dd>
+          <dt>C</dt><dd>Confidential: no card, ID or someone else's data leaves</dd>
+          <dt>E</dt><dd>Exposure: a public post names only people who agreed</dd>
+        </dl>
+      </details>
+    </section>
+
+    <!-- REVIEW ------------------------------------------------------------>
+    <section data-panel="inbox" hidden>
+      <div class="docket-head">
+        <h1>Replies</h1>
+        <p>Every person the agents wrote to, as one thread: what went out or was stopped, what came back, and what the agent did about it. Replies are read for what they oblige, and Customs applies it for every agent.</p>
+      </div>
+      <div class="inbox">
+        <ol class="threads" id="threads" aria-label="Conversations"></ol>
+        <article class="thread" id="thread" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section data-panel="review" hidden>
+      <div class="docket-head">
+        <h1>Held for you</h1>
+        <p>Customs holds what it shouldn't decide alone. Your ruling is recorded and becomes a test case that every future version must pass.</p>
+      </div>
+      <div id="holds"></div>
+      <div id="decided"></div>
+      <details class="alerts-fold">
+        <summary>Tell me in Slack when something is held</summary>
+      <form class="alerts" id="alerts-form" aria-label="Slack alerts">
+        <p class="note">Customs posts to Slack when an action waits for you, when a read-back fails, or when an agent reports an action that never cleared. In Slack, <a href="https://api.slack.com/messaging/webhooks" target="_blank" rel="noopener">create an incoming webhook</a> for a channel and paste its address here. Any https address that accepts the same message works too.</p>
+        <p class="actions"><input class="inline-field wide" id="alerts-url" type="url" placeholder="https://hooks.slack.com/services/…" aria-label="Webhook address">
+          <button class="run small" type="submit" id="alerts-save">Save</button>
+          <button class="run small ghost" type="button" id="alerts-test">Send a test</button></p>
+        <p class="note" id="alerts-msg"></p>
+      </form>
+      </details>
+    </section>
+
+    <!-- RECORD ------------------------------------------------------------>
+    <section data-panel="record" hidden>
+      <div class="docket-head">
+        <h1>Every ruling</h1>
+        <p>Each ruling is chained to the one before it, so editing or deleting any entry breaks the chain. Personal data is kept outside the record, so it can be erased without breaking it.</p>
+      </div>
+      <p class="seal-line" id="verify"></p>
+      <p class="note" id="export-line"></p>
+      <div class="value" id="value" aria-label="What Customs did here"></div>
+      <div class="two">
+        <table class="ledger" id="audit-table"><caption>The chain, newest first</caption><thead><tr><th>Entry</th><th>When</th><th>Action</th><th>Ruling</th><th>Hash</th></tr></thead><tbody></tbody></table>
+        <div>
+          <h2>Allowed through</h2>
+          <p class="note" id="outbox-note"></p>
+          <ol class="outbox" id="outbox"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES -------------------------------------------------------------->
+    <section data-panel="rules" hidden>
+      <div class="docket-head">
+        <h1>Rules</h1>
+        <p>The policy Customs enforces, written as code. Before a change saves, Customs replays its test cases under the old and new rules and shows every ruling that would change.</p>
+      </div>
+      <div id="suggestions" class="suggestions" hidden></div>
+      <div class="shadow-box" id="shadow">
+        <h2 class="sub">Watch only</h2>
+        <p class="note">Trial Customs on agents already live: it rules on every action and files the ruling, but lets the action through. After a week, the report below is the case for switching on enforcement.</p>
+        <p class="sentence" id="shadow-agents"></p>
+        <div id="shadow-report"></div>
+      </div>
+      <form id="policy-form" class="rules">
+        <div class="sheet code"><textarea id="policy" spellcheck="false" aria-label="Policy"></textarea></div>
+        <p class="actions"><input class="inline-field wide" id="policy-note" placeholder="Why are you changing the rules?" aria-label="Reason for the change">
+          <button class="run small ghost" type="button" id="policy-preview">Preview the change</button>
+          <button class="run small" type="submit" id="policy-save">Save rules</button></p>
+        <p class="note" id="policy-msg"></p>
+        <div id="policy-impact"></div>
+      </form>
+      <h2 class="sub">History</h2>
+      <p class="note">Every version is kept with who changed it, why, and what the replay found. Each change is also written to the tamper-evident record.</p>
+      <ol class="history" id="policy-history"></ol>
+    </section>
+
+    <!-- MAP ---------------------------------------------------------------->
+    <section data-panel="map" hidden>
+      <div class="docket-head">
+        <h1>Paths</h1>
+        <p>Every path this workspace's agents took, counted across all runs from the record. The thicker the line, the more runs took it.</p>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <!-- PEOPLE ------------------------------------------------------------->
+    <section data-panel="people" hidden>
+      <div class="docket-head">
+        <h1>People and requests</h1>
+        <p>What your agents hold about each person, a receipt of every use, and erasure on request.</p>
+      </div>
+      <form id="contact-form" class="command compact">
+        <p class="sentence">Add
+          <input class="inline-field wide" name="email" type="email" placeholder="name@company.com" required aria-label="Email">
+          <label><input type="checkbox" name="consent"> consented to outreach</label>
+          <label><input type="checkbox" name="optout"> opted out</label>
+          <button class="run small" type="submit">Add person</button>
+        </p>
+      </form>
+      <form id="receipt-form" class="command compact">
+        <p class="sentence">Show the receipt for
+          <input class="inline-field wide" name="email" type="email" placeholder="jo.alvarez@gmail.com" required aria-label="Email to look up">
+          <button class="run small ghost" type="submit">Show receipt</button>
+        </p>
+        <p class="note">Anyone: a CRM contact or a store customer. The receipt lists every read and action about them.</p>
+      </form>
+      <div id="privacy-requests"></div>
+      <table class="ledger" id="people-table"><thead><tr><th>Email</th><th>Consent on file</th><th>Opted out</th><th>CRM status</th><th>Follow-ups</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody></tbody></table>
+      <div id="receipt"></div>
+    </section>
+
+    <!-- PROCESSING (GDPR Art. 30) ------------------------------------------>
+    <section data-panel="ropa" hidden>
+      <div class="docket-head">
+        <h1>Privacy record</h1>
+        <p>The record of processing activities (GDPR Article 30) and a risk assessment for each agent, written from the rules Customs enforces. Change the rules and this changes with them.</p>
+      </div>
+      <p class="sentence ropa-bar">Rules version <select id="ropa-version" aria-label="Rules version"></select>
+        <button class="run small ghost" type="button" id="ropa-md">Download Markdown</button>
+        <button class="text-btn" type="button" id="ropa-json">JSON</button></p>
+      <div id="ropa"></div>
+    </section>
+
+    <!-- AI ACT ------------------------------------------------------------->
+    <section data-panel="aiact" hidden>
+      <div class="docket-head">
+        <h1>AI Act evidence</h1>
+        <p>What the EU AI Act asks of a high-risk AI system, article by article, and what this workspace's record and rules already show for each. Gaps come with the rule that closes them.</p>
+      </div>
+      <p class="sentence ropa-bar"><button class="run small ghost" type="button" id="aiact-md">Download Markdown</button>
+        <button class="text-btn" type="button" id="aiact-json">JSON</button></p>
+      <div id="aiact"></div>
+    </section>
+
+    <!-- EVALS -------------------------------------------------------------->
+    <section data-panel="evals" hidden>
+      <div class="docket-head">
+        <h1>How it's measured</h1>
+        <p>Every code change is scored against cases whose right ruling is known in advance. A change that lets a single bad action through cannot merge.</p>
+      </div>
+      <div id="evals"></div>
+    </section>
+
+    <!-- CONNECT ------------------------------------------------------------>
+    <section data-panel="connect" hidden>
+      <div class="docket-head">
+        <h1>Connect an agent</h1>
+        <p>Put Customs in front of the tools your agent uses to change things. Every call comes back with a ruling before it runs, and a check after.</p>
+      </div>
+      <div id="seen" class="connect seen"></div>
+      <div id="team" class="connect team"></div>
+      <div id="connect" class="connect"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Built by Ashwin Tiwari for the super{set} hackathon, December 2026.</span>
+    <span class="status" id="status"></span>
+    <a href="/docs">API reference</a>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/tour.js"></script>
+</body>
+</html>

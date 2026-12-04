@@ -1,0 +1,20 @@
+{
+  "name": "customs-client",
+  "version": "0.1.0",
+  "description": "Put Customs in front of any agent's side-effect tools: the tool runs only after Customs clears it.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "src", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "prepare": "npm run build"
+  },
+  "repository": { "type": "git", "url": "https://github.com/tiwaker9404/customs-agent-gate", "directory": "sdk/typescript" },
+  "license": "MIT",
+  "devDependencies": { "typescript": "^5.6.0", "@types/node": "^22.0.0" }
+}
