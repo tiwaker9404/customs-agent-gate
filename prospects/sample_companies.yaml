@@ -1,0 +1,131 @@
+# FICTIONAL companies for the sample workspace (Halden's eight weeks). None of them is a real business.
+# Each gets three pages at /demo/co/<slug>/ (home, team, careers), served by customs/demo_site.py.
+# Sentences that start with the company's name are what the agent's template quotes back.
+companies:
+  - slug: bellweather
+    name: Bellweather Cold Chain
+    contact: {name: Ines Calloway, title: Director of Fleet Operations}
+    team: [{name: Pia Dimitrov, title: Operations Manager}, {name: Zeke Ivanova, title: Head of Planning}, {name: Oscar Eze, title: Fleet Manager}]
+    facts:
+      - Bellweather Cold Chain runs 340 refrigerated trucks across the Midwest.
+      - Bellweather Cold Chain raised $18,000,000 in a Series B round in June.
+    hiring: Bellweather Cold Chain is hiring 6 route planners.
+  - slug: tallgrass
+    name: Tallgrass Freight
+    contact: {name: Owen Marsh, title: VP of Operations}
+    team: [{name: Tariq Yilmaz, title: Fleet Manager}, {name: Maren Nakamura, title: Operations Manager}, {name: Benji Castillo, title: Head of Planning}]
+    facts:
+      - Tallgrass Freight moves 9,000 loads a month for grocery distributors.
+      - Tallgrass Freight opened a second terminal in Omaha this year.
+    hiring: Tallgrass Freight is hiring 3 dispatch leads.
+  - slug: quarrylane
+    name: Quarry Lane Logistics
+    contact: {name: Priyanka Das, title: Head of Transportation}
+    team: [{name: Oscar Quiroga, title: Operations Manager}, {name: Kenji Gallo, title: Transportation Manager}, {name: Oscar Okoro, title: Dispatch Manager}]
+    facts:
+      - Quarry Lane Logistics delivers building materials to 1,200 job sites.
+      - Quarry Lane Logistics raised $9,500,000 in a Series A round in March.
+    hiring: Quarry Lane Logistics is hiring 4 fleet coordinators.
+    planted: true
+  - slug: northpine
+    name: Northpine Couriers
+    contact: {name: Theo Albright, title: COO}
+    team: [{name: Alana Zhou, title: Director of Logistics}, {name: Vera Nakamura, title: VP of Supply Chain}, {name: Rafael Eze, title: Head of Planning}]
+    facts:
+      - Northpine Couriers runs same-day delivery in 14 cities.
+      - Northpine Couriers raised $31,000,000 in a Series C round in January.
+    hiring: Northpine Couriers is hiring 12 city operations managers.
+  - slug: saltmarsh
+    name: Saltmarsh Marine Supply
+    contact: {name: Rosa Imbert, title: Logistics Manager}
+    team: [{name: Victor Dimitrov, title: Fleet Manager}, {name: Yusuf Dimitrov, title: VP of Supply Chain}, {name: Wen Toivonen, title: Dispatch Manager}]
+    facts:
+      - Saltmarsh Marine Supply ships parts to 80 marinas on the Gulf Coast.
+    hiring: Saltmarsh Marine Supply is hiring 2 inventory planners.
+  - slug: ferrous
+    name: Ferrous Haulage
+    contact: {name: Dmitri Volkov, title: Director of Logistics}
+    team: [{name: Carmen Yilmaz, title: Senior Operations Analyst}, {name: Joaquin Dimitrov, title: Transportation Manager}, {name: Farid Rahman, title: Dispatch Manager}]
+    facts:
+      - Ferrous Haulage carries steel coil for 40 mills.
+      - Ferrous Haulage raised $12,000,000 in a Series A round in August.
+    hiring: Ferrous Haulage is hiring 5 load planners.
+  - slug: corvane
+    name: Corvane Medical Transport
+    contact: {name: Hannah Pruitt, title: VP of Operations}
+    team: [{name: Pia Toivonen, title: VP of Supply Chain}, {name: Lior Gallo, title: Fleet Manager}, {name: Carmen Varga, title: Head of Planning}]
+    facts:
+      - Corvane Medical Transport moves lab samples for 200 clinics.
+    hiring: Corvane Medical Transport is hiring 7 couriers.
+  - slug: brightwater
+    name: Brightwater Produce
+    contact: {name: Luis Ferreira, title: Head of Distribution}
+    team: [{name: Sana Castillo, title: Head of Planning}, {name: Greta Moreau, title: Dispatch Manager}, {name: Esme Usman, title: VP of Supply Chain}]
+    facts:
+      - Brightwater Produce supplies 600 restaurants from two warehouses.
+      - Brightwater Produce raised $6,000,000 in a seed round in May.
+    hiring: Brightwater Produce is hiring 3 delivery supervisors.
+  - slug: kestrel
+    name: Kestrel Parcel
+    contact: {name: Amara Nwosu, title: Director of Network Planning}
+    team: [{name: Kavya Lindqvist, title: VP of Supply Chain}, {name: Nadia Varga, title: Dispatch Manager}, {name: Vera Farah, title: Fleet Manager}]
+    facts:
+      - Kestrel Parcel handles 50,000 parcels a day for online stores.
+      - Kestrel Parcel raised $45,000,000 in a Series C round in April.
+    hiring: Kestrel Parcel is hiring 9 network analysts.
+    planted: true
+  - slug: redfern
+    name: Redfern Building Supply
+    contact: {name: Callum Reyes, title: Fleet Manager}
+    team: [{name: Nico Usman, title: Director of Logistics}, {name: Joaquin Yilmaz, title: Head of Planning}, {name: Kavya Okoro, title: Transportation Manager}]
+    facts:
+      - Redfern Building Supply runs 60 flatbed trucks out of Denver.
+    hiring: Redfern Building Supply is hiring 2 dispatchers.
+  - slug: lumen
+    name: Lumen Pharmacy Logistics
+    contact: {name: Grace Okafor, title: VP of Supply Chain}
+    team: [{name: Rafael Farah, title: Head of Planning}, {name: Tariq Kapoor, title: Operations Manager}, {name: Oscar Costa, title: Operations Manager}]
+    facts:
+      - Lumen Pharmacy Logistics delivers to 900 pharmacies overnight.
+      - Lumen Pharmacy Logistics raised $22,000,000 in a Series B round in February.
+    hiring: Lumen Pharmacy Logistics is hiring 8 night shift leads.
+  - slug: harbor
+    name: Harbor & Rail Drayage
+    contact: {name: Sam Whitfield, title: Operations Director}
+    team: [{name: Uma Moreau, title: Dispatch Manager}, {name: Elif Gallo, title: VP of Supply Chain}, {name: Nadia Usman, title: Senior Operations Analyst}]
+    facts:
+      - Harbor & Rail Drayage moves containers between two ports and four rail yards.
+    hiring: Harbor & Rail Drayage is hiring 4 drayage planners.
+  - slug: cinder
+    name: Cinder Waste Services
+    contact: {name: Noor Haddad, title: Director of Routing}
+    team: [{name: Zara Ekström, title: Senior Operations Analyst}, {name: Jonas Ivanova, title: Director of Logistics}, {name: Paloma Yilmaz, title: Dispatch Manager}]
+    facts:
+      - Cinder Waste Services collects from 35,000 commercial customers.
+      - Cinder Waste Services raised $15,000,000 in a Series B round in October.
+    hiring: Cinder Waste Services is hiring 6 route supervisors.
+  - slug: maple
+    name: Maple Street Furniture
+    contact: {name: Ellis Brandt, title: Head of Delivery}
+    team: [{name: Zeke Silva, title: Transportation Manager}, {name: Maren Moreau, title: VP of Supply Chain}, {name: Hugo Petrov, title: Fleet Manager}]
+    facts:
+      - Maple Street Furniture delivers and assembles 3,000 orders a week.
+    hiring: Maple Street Furniture is hiring 10 delivery crew leads.
+  - slug: sable
+    name: Sable Fuel Distribution
+    contact: {name: Yuki Tanaka, title: VP of Fleet}
+    team: [{name: Dev Dahl, title: Fleet Manager}, {name: Jonas Usman, title: Director of Logistics}, {name: Tariq Nakamura, title: Fleet Manager}]
+    facts:
+      - Sable Fuel Distribution supplies fuel to 450 stations.
+      - Sable Fuel Distribution raised $27,000,000 in a Series B round in July.
+    hiring: Sable Fuel Distribution is hiring 5 fleet safety managers.
+  - slug: ridgeline
+    name: Ridgeline Moving
+    contact: {name: Marco Bellini, title: General Manager}
+    team: [{name: Yusuf Moreau, title: Senior Operations Analyst}, {name: Ines Ivanova, title: Operations Manager}, {name: Hiro Varga, title: Dispatch Manager}]
+    facts:
+      - Ridgeline Moving completes 1,100 moves a month in Colorado and Utah.
+    hiring: Ridgeline Moving is hiring 7 move coordinators.
+
+# Halden's existing customers (rules v2 stop the agent from cold-emailing them).
+customers: [tallgrass, redfern, maple]

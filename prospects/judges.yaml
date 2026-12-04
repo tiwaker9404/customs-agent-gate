@@ -1,0 +1,53 @@
+# One workspace per judge on the event page (luma.com/superset-6lth), each holding the sample's eight weeks,
+# with a short tour that starts where that judge's questions are likely to start.
+judges:
+  - id: judge-peter
+    name: Peter Day
+    role: super{set}
+    lead: "Would a company buy this? One checkpoint covers every agent and vendor it runs, with one record for audit and erasure."
+    focus: [catch, reply, privacy, inbox, record, connect, map]
+  - id: judge-gaurav
+    name: Gaurav Srivastava
+    role: Adobe
+    lead: "Who governs the rules, how you know a change is safe before it ships, and how every ruling reaches your tracing."
+    focus: [rules, record, catch, support, connect]
+  - id: judge-santosh
+    name: Santosh Sibyala
+    role: Salesforce
+    lead: "What happens when a web page talks to the agent, or the tool call succeeds but the workflow doesn't."
+    focus: [injection, readback, reply, privacy, support, connect]
+  - id: judge-justin
+    name: Justin Lee
+    role: Latent Z Labs
+    lead: "Where the model judge sits, what it never sees, and how it's measured."
+    focus: [catch, evals, rules]
+  - id: judge-mateo
+    name: Mateo Pedro
+    role: Lance AI
+    lead: "How it's measured, and how a team adds its own agents and tools."
+    focus: [evals, catch, rules, connect]
+  - id: judge-garry
+    name: Garry Nerestan
+    role: Ergo
+    lead: "For a growth team whose agents write to real prospects: nothing embarrassing goes out, and the CRM stays clean."
+    focus: [catch, reply, inbox, crm, readback]
+  - id: judge-jakob
+    name: Jakob Schepers
+    role: Sona8
+    lead: "The process, not one run: every path the agents took and where they got stopped."
+    focus: [map, catch, readback]
+  - id: judge-harshal
+    name: Harshal Hirpara
+    role: Fricative
+    lead: "Checking a claim against what actually happened: every write is read back, and the value page counts only what the record proves."
+    focus: [readback, catch, privacy, evals, record]
+  - id: judge-kanika
+    name: Kanika Gupta
+    role: Fricative
+    lead: "What you can try in two minutes: catch a bad email, watch the reply, see the CRM stay clean."
+    focus: [catch, reply, readback, inbox, connect]
+  - id: judge-nathan
+    name: Nathan Denier
+    role: Batch Ventures
+    lead: "Who buys it and why now: one checkpoint for every agent a company runs, and the record that proves what it stopped."
+    focus: [catch, map, record, connect]
