@@ -1,0 +1,12 @@
+.git
+.github
+.claude
+**/__pycache__
+*.pyc
+*.db
+.env
+docs
+sdk
+tests
+scripts/video
+node_modules

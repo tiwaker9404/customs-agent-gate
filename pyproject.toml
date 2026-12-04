@@ -1,0 +1,35 @@
+[project]
+name = "customs"
+version = "0.2.0"
+description = "A checkpoint every AI agent action must clear before it reaches the real world."
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "rapidfuzz>=3.6",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "httpx>=0.27",
+  "mcp>=2.3",
+  "langgraph>=0.2",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "cryptography>=42",
+  "alembic>=1.16",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["customs*"]
+
+[tool.setuptools.package-data]
+customs = ["static/*", "static/fonts/*", "migrations/*.mako", "migrations/README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

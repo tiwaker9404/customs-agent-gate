@@ -1,0 +1,41 @@
+# Customs in your own cloud: the checkpoint plus its Postgres, one command.
+#   docker compose up -d        -> http://localhost:8000
+# Settings go in a .env file next to this one (see .env.example); every one is optional.
+services:
+  customs:
+    build: .
+    image: customs:latest
+    restart: unless-stopped
+    ports:
+      - "${CUSTOMS_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CUSTOMS_DATABASE_URL: postgresql://customs:${POSTGRES_PASSWORD:-customs-local}@db:5432/customs
+      CUSTOMS_PUBLIC_URL: ${CUSTOMS_PUBLIC_URL:-http://localhost:8000}
+    volumes:
+      - customs-keys:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: customs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-customs-local}
+      POSTGRES_DB: customs
+    volumes:
+      - customs-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U customs -d customs"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # no published port: only Customs reaches the database
+
+volumes:
+  customs-db:
+  customs-keys:

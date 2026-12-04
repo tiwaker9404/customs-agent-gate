@@ -1,0 +1,49 @@
+# Customs policy for the demo tenant. Every rule here is enforced deterministically.
+tenant: demo
+version: "1"
+sender_domain: ashwin.dev
+# Least privilege: only registered agents may act, and only with these tools and purposes.
+agents:
+  gtm-agent:
+    tools: [send_email, crm_upsert, enroll_sequence]
+    purposes: [cold_outreach]
+  support-agent:
+    tools: [send_email, issue_refund, change_account]
+    purposes: [support]
+  ap-agent:
+    tools: [send_email, pay_invoice, change_vendor_bank]
+    purposes: [payables]
+  content-agent:
+    tools: [publish_post]
+    purposes: [marketing_content]
+  ops-agent:
+    tools: [write_record]
+    purposes: [operations]
+  customs-rollback:
+    tools: [rollback]
+    purposes: [rollback]
+allowed_link_domains:
+  - cal.com
+  - github.com
+suppressed_emails: []
+suppressed_domains: []
+customer_domains: []
+competitor_domains: []
+consent_required_purposes:
+  - marketing
+consent_required_countries:
+  - DE
+  - FR
+  - GB
+daily_send_cap_per_agent: 50
+claim_max_age_days:
+  funding: 548
+  title: 90
+  hiring: 60
+  default: 365
+support:
+  refund_auto_limit: 150  # refunds above this wait for a person
+  refunds_per_customer_30d: 2
+  return_window_days: 30
+  verify_account_changes: true
+inspector_timeout_s: 9  # room for the claim judge
