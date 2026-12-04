@@ -169,7 +169,7 @@ class Policy(BaseModel):
     def model_post_init(self, __context) -> None:
         if self.strict_agents:
             return
-        # Backwards compatibility for legacy demo policies unless strict_agents: true is set.
+        # The built-in agents are registered unless strict_agents: true is set.
         if self.agents and "support-agent" not in self.agents:
             self.agents["support-agent"] = SUPPORT_AGENT.model_copy()
         if self.agents and "ap-agent" not in self.agents:

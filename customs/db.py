@@ -7,6 +7,7 @@ without touching them. Every row carries a tenant (workspace) id.
 from __future__ import annotations
 
 import contextlib
+import logging
 import os
 import tempfile
 
@@ -212,7 +213,7 @@ def make_engine_safe() -> Engine:
         msg = str(exc).splitlines()[0][:200]
         user = url.split("://", 1)[-1].split(":", 1)[0]
         STATUS.update(storage="sqlite", fallback_reason=f"database unreachable as user '{user}': {msg}")
-        print(f"[customs] database unavailable, using local SQLite: {msg}", flush=True)
+        logging.getLogger("customs.db").error("database unavailable, using local SQLite: %s", msg)
         return make_engine("sqlite:///customs_local.db")
 
 

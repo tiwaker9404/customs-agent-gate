@@ -1,8 +1,7 @@
-"""Baseline: every table Customs had on Dec 1, 2026, as Supabase already holds them.
+"""Baseline: every table Customs uses.
 
-Safe on a database that already has these tables (production): each table and index is created only if missing,
-indexes made by hand under an older name are renamed rather than duplicated, and RLS is switched on for every
-table in the schema with anon and authenticated revoked (Supabase's API roles; skipped where they don't exist).
+Each table and index is created only if missing, so running it twice changes nothing, and RLS is switched on for
+every table in the schema with anon and authenticated revoked (Supabase's API roles; skipped where they don't exist).
 
 Revision ID: 0001
 """
@@ -17,24 +16,9 @@ branch_labels = None
 depends_on = None
 
 from customs.db import SCHEMA as S  # noqa: E402
-# Indexes first made by hand in Supabase with a customs_ prefix; the code names them without it.
-RENAMED = {
-    "ix_customs_api_keys_workspace": "ix_api_keys_workspace",
-    "ix_customs_rulings_action_id": "ix_rulings_action_id",
-    "ix_customs_run_charges_at": "ix_run_charges_at",
-    "ix_customs_run_charges_visitor": "ix_run_charges_visitor",
-    "ix_customs_run_sessions_updated_at": "ix_run_sessions_updated_at",
-}
 
 
 def upgrade() -> None:
-    for old, new in RENAMED.items():
-        op.execute(f"""
-            DO $$ BEGIN
-              IF to_regclass('{S}.{old}') IS NOT NULL AND to_regclass('{S}.{new}') IS NULL THEN
-                ALTER INDEX {S}.{old} RENAME TO {new};
-              END IF;
-            END $$;""")
     op.create_table('api_keys',
     sa.Column('key_hash', sa.String(length=64), nullable=False),
     sa.Column('workspace', sa.String(length=64), nullable=True),
