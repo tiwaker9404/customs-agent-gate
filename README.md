@@ -1,10 +1,14 @@
 # Customs
 
+![Customs: every agent action clears customs first](docs/img/cover.jpg)
+
 **A checkpoint between AI agents and the actions they take.** Before an agent sends an email, writes to the CRM or a
 table, moves money, changes bank or account details, or publishes a post, Customs checks the action. Afterwards it
 reads the result back from those systems to confirm it really happened, and rolls back what it can when it didn't.
 
 Live: https://customs-api-wuy4.onrender.com (shared demo; "Open my own workspace" gives you a private one)
+
+Video: [`docs/customs-demo.mp4`](docs/customs-demo.mp4), 2:07 with voice-over (captions in `docs/customs-demo.srt`)
 
 
 ![An invented funding claim is struck, and the email is sent back](docs/img/invent.jpg)
@@ -89,8 +93,8 @@ fetched live from the 15 real companies connected to this event, with nothing in
 | Time added per action | | 147 ms median, 2.3 s at p95 (when the model judge is asked) |
 
 Worst real failure caught: a draft that emailed the model's own instructions ("I can write a meaningful cold email that
-meets the 60-90 word requirement"). Gaps, stated in the file: the card-and-SSN reply was stopped by the claims check
-rather than the personal-data check, and a refund must name the card on file, not "original payment method".
+meets the 60-90 word requirement"). Gaps, stated in the file: a refund must name the card on file, not "original payment method", and two of
+the seven first-draft catches were fair paraphrases that cost a rewrite.
 
 ## Teams and roles
 

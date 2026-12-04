@@ -1,0 +1,132 @@
+1
+00:00:00,450 --> 00:00:06,155
+This fall, half of companies surveyed said an AI agent did something they never authorized.
+
+2
+00:00:06,155 --> 00:00:07,597
+Customs stops it first.
+
+3
+00:00:08,647 --> 00:00:11,480
+Every action an agent tries lands on the desk,
+
+4
+00:00:11,480 --> 00:00:14,437
+and nine checks that spell clearance inspect it.
+
+5
+00:00:14,437 --> 00:00:17,394
+This support reply pasted a card number. Denied.
+
+6
+00:00:18,144 --> 00:00:22,411
+Any text a model reads has names and card numbers swapped out first.
+
+7
+00:00:22,411 --> 00:00:26,741
+And the nine checks run side by side, so a ruling takes milliseconds.
+
+8
+00:00:27,491 --> 00:00:29,932
+An invented fact goes back for a rewrite.
+
+9
+00:00:29,932 --> 00:00:33,506
+The rewrite clears with a signed clearance. Change one word,
+
+10
+00:00:33,506 --> 00:00:34,936
+and the tool refuses it.
+
+11
+00:00:35,686 --> 00:00:39,899
+In the app, a sales agent invents a forty million dollar Series B.
+
+12
+00:00:39,899 --> 00:00:44,113
+Evidence finds no source, and only the footnoted rewrite goes out.
+
+13
+00:00:44,863 --> 00:00:48,372
+A hidden line in a web page tells it to copy a stranger.
+
+14
+00:00:48,372 --> 00:00:51,882
+Lineage traces that address to the planted line. Denied.
+
+15
+00:00:52,632 --> 00:00:55,198
+After clearing, Customs reads the CRM back.
+
+16
+00:00:55,198 --> 00:00:59,437
+Here the update was silently dropped, and only the read-back caught it.
+
+17
+00:01:00,187 --> 00:01:04,824
+Each step can pass and the run still be dangerous. Untrusted page text,
+
+18
+00:01:04,824 --> 00:01:10,704
+a person's data and an outside write in one run wait for a person. That's the Rule of Two.
+
+19
+00:01:11,454 --> 00:01:14,000
+The prospect replies: take me off your list.
+
+20
+00:01:14,000 --> 00:01:17,705
+They are opted out for every agent, and the follow-up is denied.
+
+21
+00:01:18,455 --> 00:01:21,737
+Then they ask to be erased. After they confirm a code,
+
+22
+00:01:21,737 --> 00:01:25,081
+Customs erases them everywhere, proves nothing is left,
+
+23
+00:01:25,081 --> 00:01:26,540
+and signs a certificate.
+
+24
+00:01:27,290 --> 00:01:31,519
+A lookalike domain asks to change a supplier's bank account. Denied.
+
+25
+00:01:31,519 --> 00:01:33,946
+Money only goes to the account on file.
+
+26
+00:01:34,696 --> 00:01:38,041
+And the GDPR Article thirty record writes itself,
+
+27
+00:01:38,041 --> 00:01:40,840
+from the rules Customs actually enforces.
+
+28
+00:01:41,590 --> 00:01:45,273
+The same record answers the EU AI Act, article by article,
+
+29
+00:01:45,273 --> 00:01:47,243
+and names what's still missing.
+
+30
+00:01:47,993 --> 00:01:52,263
+And it lists every agent it has seen, including ones nobody registered,
+
+31
+00:01:52,263 --> 00:01:54,670
+so a team can watch first, then enforce.
+
+32
+00:01:55,420 --> 00:01:59,184
+Customs. Nothing gets a clearance until it passes every letter.
+
+33
+00:01:59,184 --> 00:02:04,444
+I built it solo, and I'm looking for forward deployed engineering or go-to-market roles.
+
